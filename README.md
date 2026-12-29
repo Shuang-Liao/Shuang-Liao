@@ -1,5 +1,6 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./dist/banner-dark.svg"><img src="./dist/banner-light.svg" alt="jhgg75" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./dist/banner-dark.svg"><img src="./dist/banner-light.svg" alt="Shuang,Liao" width="79%"></picture>
+  <img src="./assets/blink.gif" alt="眨眼头像" width="19.75%">
 </p>
 
 <p align="center">

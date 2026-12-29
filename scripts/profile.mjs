@@ -1,12 +1,12 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const owner = 'jhgg75'
+const owner = process.env.GITHUB_REPOSITORY_OWNER || 'jhgg75'
 const projects = ['im', 'k8s-test-webapi-gitops']
 
 async function get(path) {
   const response = await fetch('https://api.github.com/' + path, {
     signal: AbortSignal.timeout(15000),
-    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'jhgg75-profile',
+    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'github-profile',
       ...(process.env.GH_TOKEN ? {Authorization: 'Bearer ' + process.env.GH_TOKEN} : {}) }
   })
   if (!response.ok) throw Error(path + ' returned HTTP ' + response.status)
@@ -65,19 +65,19 @@ function render(snake, repos, languages) {
     let field = ''
     for (let side=0;side<2;side++) {
       let trace = ''
-      for(let i=0;i<=52;i++) {
+      for(let i=0;i<=40;i++) {
         const x = side ? 880-i*5 : i*5
-        const amp = 1-i/52
+        const amp = 1-i/40
         const y = 110 + (side ? -1 : 1)*amp*(56*Math.sin(i/6+0.5)+19*Math.cos(i/2.8))
         trace += (i?'L':'M')+x+' '+y.toFixed(1)
         const radius = 8 + 98*amp
         field += path(`M${x} ${(y-radius).toFixed(1)}v${(2*radius).toFixed(1)}`,ink,2,`opacity="${(.06+.21*amp).toFixed(2)}" stroke-dasharray=".2 5"`)
       }
-      field += path(trace,ink,1.6,'opacity=".54"')+dot(side?620:260,110,3.5,red)
+      field += path(trace,ink,1.6,'opacity=".54"')+dot(side?680:200,110,3.5,red)
     }
-    save('banner',880,220,'jhgg75',`<style>.cursor{animation:blink 1.15s steps(1) infinite}@keyframes blink{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.cursor{animation:none}}</style><rect width="880" height="220" fill="${paper}"/>`+
-      field+path('M294 94l16 16-16 16',red,6)+text(437,128,'jhgg75',58,ink,700,mono+' text-anchor="middle" textLength="208" lengthAdjust="spacingAndGlyphs"')+
-      `<rect class="cursor" x="556" y="134" width="30" height="6" fill="${red}"/>`)
+    save('banner',880,220,'Shuang,Liao',`<style>.cursor{animation:blink 1.15s steps(1) infinite}@keyframes blink{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.cursor{animation:none}}</style><rect width="880" height="220" fill="${paper}"/>`+
+      field+path('M227 94l16 16-16 16',red,6)+text(437,128,'Shuang,Liao',58,ink,700,mono+' text-anchor="middle" textLength="348" lengthAdjust="spacingAndGlyphs"')+
+      `<rect class="cursor" x="631" y="134" width="30" height="6" fill="${red}"/>`)
 
     const stack = path('M9 10L2 18l7 8M345 10l7 8-7 8',red,2.5)+
       text(48,25,'C#',21,muted,700,'text-anchor="middle"')+text(97,24,'.NET',16,muted,700,'text-anchor="middle"')+
