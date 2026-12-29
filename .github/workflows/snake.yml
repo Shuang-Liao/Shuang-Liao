@@ -1,4 +1,4 @@
-name: Contribution snake
+name: Update GitHub profile
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     - cron: '23 16 * * *'
   push:
     branches: [main]
-    paths: ['.github/workflows/snake.yml']
+    paths: ['.github/workflows/snake.yml', 'scripts/profile.mjs']
 
 permissions:
   contents: write
@@ -25,16 +25,15 @@ jobs:
           github_user_name: jhgg75
           outputs: |
             dist/snake.svg?color_snake=#132548&color_dots=#d5cdbe,#f2cac4,#e69e92,#db7261,#d24f39
-      - name: Publish the animation
+      - name: Build light and dark cards from public data
+        run: node scripts/profile.mjs
+      - name: Publish profile images
         run: |
           test -s dist/snake.svg
-          if [ ! -e README.md ]; then
-            echo '![GitHub contribution snake](./dist/snake.svg)' > README.md
-            git add README.md
-          fi
-          git add dist/snake.svg
+          test -s dist/snake-dark.svg
+          git add -- dist/*.svg
           if git diff --cached --quiet; then exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Refresh contribution snake'
+          git commit -m 'Refresh public profile cards and contribution snake'
           git push origin HEAD:main
