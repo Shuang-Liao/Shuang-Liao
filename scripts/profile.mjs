@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 
-const owner = process.env.GITHUB_REPOSITORY_OWNER || 'jhgg75'
+const owner = process.env.GITHUB_REPOSITORY_OWNER || 'Shuang-Liao'
 const projects = ['im', 'k8s-test-webapi-gitops']
 
 async function get(path) {
@@ -49,16 +49,16 @@ function render(snake, repos, languages) {
   files['snake-dark.svg'] = darkSnake
   for (const night of [false,true]) {
     const theme = night ? 'dark' : 'light'
-    const ink = night ? '#efebe3' : '#132548'
-    const muted = night ? '#acb6c9' : '#526079'
-    const line = night ? '#404653' : '#d5cdbe'
-    const red = night ? '#ff9675' : '#d24f39'
-    const paper = night ? '#191e29' : '#f4ede1'
+    const ink = night ? '#ffead9' : '#51291e'
+    const muted = night ? '#d6bbad' : '#725045'
+    const line = night ? '#684436' : '#efc7ad'
+    const red = night ? '#ff9965' : '#d95522'
+    const paper = night ? '#32201c' : '#ffe1c7'
     const mono = 'font-family="Consolas, Menlo, monospace"'
     const text = (x,y,s,size=14,fill=muted,weight=400,more='') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-weight="${weight}" ${more}>${escape(s)}</text>`
     const path = (d,stroke=ink,width=1.6,attrs='') => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${attrs}/>`
     const dot = (x,y,r,c) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
-    const panel = (w,h) => `<rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="none" stroke="${line}"/>`
+    const panel = (w,h) => `<rect x=".5" y=".5" width="${w-1}" height="${h-1}" fill="${night ? '#251b19' : '#fff9f3'}" stroke="${line}"/>`
     const save = (name,w,h,label,body) => { files[`${name}-${theme}.svg`] = svg(w,h,label,body) }
 
     // A halftone waveform drawn from both edges towards the prompt.
@@ -71,9 +71,9 @@ function render(snake, repos, languages) {
         const y = 110 + (side ? -1 : 1)*amp*(56*Math.sin(i/6+0.5)+19*Math.cos(i/2.8))
         trace += (i?'L':'M')+x+' '+y.toFixed(1)
         const radius = 8 + 98*amp
-        field += path(`M${x} ${(y-radius).toFixed(1)}v${(2*radius).toFixed(1)}`,ink,2,`opacity="${(.06+.21*amp).toFixed(2)}" stroke-dasharray=".2 5"`)
+        field += path(`M${x} ${(y-radius).toFixed(1)}v${(2*radius).toFixed(1)}`,red,2,`opacity="${(.06+.21*amp).toFixed(2)}" stroke-dasharray=".2 5"`)
       }
-      field += path(trace,ink,1.6,'opacity=".54"')+dot(side?680:200,110,3.5,red)
+      field += path(trace,red,1.9,'opacity=".54"')+dot(side?680:200,110,3.5,red)
     }
     save('banner',880,220,'Shuang,Liao',`<style>.cursor{animation:blink 1.15s steps(1) infinite}@keyframes blink{50%{opacity:0}}@media(prefers-reduced-motion:reduce){.cursor{animation:none}}</style><rect width="880" height="220" fill="${paper}"/>`+
       field+path('M227 94l16 16-16 16',red,6)+text(437,128,'Shuang,Liao',58,ink,700,mono+' text-anchor="middle" textLength="348" lengthAdjust="spacingAndGlyphs"')+
