@@ -6,7 +6,8 @@ const projects = ['im', 'k8s-test-webapi-gitops']
 async function get(path) {
   const response = await fetch('https://api.github.com/' + path, {
     signal: AbortSignal.timeout(15000),
-    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'jhgg75-profile' }
+    headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'jhgg75-profile',
+      ...(process.env.GH_TOKEN ? {Authorization: 'Bearer ' + process.env.GH_TOKEN} : {}) }
   })
   if (!response.ok) throw Error(path + ' returned HTTP ' + response.status)
   return response.json()

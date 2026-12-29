@@ -26,6 +26,8 @@ jobs:
           outputs: |
             dist/snake.svg?color_snake=#132548&color_dots=#d5cdbe,#f2cac4,#e69e92,#db7261,#d24f39
       - name: Build light and dark cards from public data
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: node scripts/profile.mjs
       - name: Publish profile images
         run: |
